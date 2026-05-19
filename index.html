@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER AUTEUR -->
+    <div class="author-header">
+        <span class="author-tag">✦ Réalisé par</span>
+        <span class="author-name">OUMESSAOUD Hajar</span>
+        <span class="author-sep">|</span>
+        <span class="author-promo">DLA 1</span>
+    </div>
+
+    <header>
+        <div class="header-eyebrow">ALGO VIZ</div>
+        <h1>Algorithm <span class="accent">Visualizer</span></h1>
+        <p class="header-sub">Animations interactives des algorithmes fondamentaux en informatique</p>
+    </header>
+
+    <main>
+        <div class="grid-2">
+
+            <!-- HANOI -->
+            <section class="card" id="section-hanoi">
+                <div class="card-top">
+                    <span class="badge-num">01</span>
+                    <div>
+                        <h2>Tour de Hanoï</h2>
+                        <p class="card-desc">Un classique récursif — déplacer n disques du piquet A au piquet C en utilisant B comme auxiliaire. Prend exactement 2ⁿ − 1 déplacements.</p>
+                    </div>
+                </div>
+
+                <div class="controls-row">
+                    <button class="btn btn-primary" onclick="startHanoi()">▶ Démarrer</button>
+                    <button class="btn" onclick="resetHanoi()">↺ Réinitialiser</button>
+                    <div class="speed-ctrl">
+                        <button class="btn btn-icon" onclick="decreaseSpeed()">−</button>
+                        <span class="mono" id="speed-value">1x</span>
+                        <button class="btn btn-icon" onclick="increaseSpeed()">+</button>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-pill">
+                        <span class="stat-label">Déplacements</span>
+                        <span class="stat-val mono" id="hanoi-moves">0</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-label">Optimal</span>
+                        <span class="stat-val mono">15</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-label">Complexité</span>
+                        <span class="stat-val mono">O(2ⁿ)</span>
+                    </div>
+                </div>
+
+                <div class="towers">
+                    <div class="tower-col">
+                        <div class="tower" id="tower1"></div>
+                        <span class="tower-label">A</span>
+                    </div>
+                    <div class="tower-col">
+                        <div class="tower" id="tower2"></div>
+                        <span class="tower-label">B</span>
+                    </div>
+                    <div class="tower-col">
+                        <div class="tower" id="tower3"></div>
+                        <span class="tower-label">C</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BST -->
+            <section class="card" id="section-bst">
+                <div class="card-top">
+                    <span class="badge-num">03</span>
+                    <div>
+                        <h2>Arbre Binaire de Recherche</h2>
+                        <p class="card-desc">Le sous-arbre gauche contient les valeurs inférieures, le droit les supérieures. Observez le chemin de traversée animé à chaque insertion et recherche.</p>
+                    </div>
+                </div>
+
+                <div class="bst-chips">
+                    <div class="complexity-chip"><span class="chip-label">Recherche</span><span class="chip-val mono">O(log n)</span></div>
+                    <div class="complexity-chip"><span class="chip-label">Insertion</span><span class="chip-val mono">O(log n)</span></div>
+                    <div class="complexity-chip"><span class="chip-label">Pire cas</span><span class="chip-val mono">O(n)</span></div>
+                </div>
+
+                <div class="controls-row">
+                    <input class="bst-input" id="tree-value" type="number" placeholder="Entrer une valeur…" onkeydown="if(event.key==='Enter') insertNodeAnimated()">
+                    <button class="btn btn-primary" onclick="insertNodeAnimated()">Insérer</button>
+                    <button class="btn btn-search" onclick="searchNodeAnimated()">Rechercher</button>
+                    <button class="btn" onclick="resetTree()">Effacer</button>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-pill">
+                        <span class="stat-label">Nœuds</span>
+                        <span class="stat-val mono" id="tree-count">0</span>
+                    </div>
+                    <div class="stat-pill" id="bst-status-pill" style="display:none">
+                        <span class="stat-label">Statut</span>
+                        <span class="stat-val mono" id="bst-status">—</span>
+                    </div>
+                </div>
+
+                <div id="tree-container"></div>
+            </section>
+
+        </div>
+
+        <!-- SORTING — FULL WIDTH -->
+        <section class="card sorting-card" id="section-sort">
+            <div class="card-top">
+                <span class="badge-num">02</span>
+                <div>
+                    <h2>Algorithmes de Tri</h2>
+                    <p class="card-desc">Cinq algorithmes de tri visualisés en temps réel. Sélectionnez-en un pour voir sa description, sa complexité temporelle &amp; spatiale, et sa stabilité.</p>
+                </div>
+            </div>
+
+            <div class="algo-tabs">
+                <button class="algo-tab active" data-algo="bubble"    onclick="selectAlgo('bubble')">Bulles</button>
+                <button class="algo-tab"        data-algo="selection" onclick="selectAlgo('selection')">Sélection</button>
+                <button class="algo-tab"        data-algo="insertion" onclick="selectAlgo('insertion')">Insertion</button>
+                <button class="algo-tab"        data-algo="merge"     onclick="selectAlgo('merge')">Fusion</button>
+                <button class="algo-tab"        data-algo="quick"     onclick="selectAlgo('quick')">Rapide</button>
+            </div>
+
+            <div class="sorting-layout">
+
+                <div class="algo-info-panel">
+                    <div class="algo-name-row">
+                        <span class="algo-dot" id="algo-dot"></span>
+                        <span class="algo-title" id="algo-title">Tri à Bulles</span>
+                        <span class="algo-badge" id="algo-badge">Stable</span>
+                    </div>
+                    <p class="algo-desc" id="algo-desc"></p>
+
+                    <div class="complexity-block">
+                        <div class="cx-row">
+                            <span class="cx-label">Meilleur</span>
+                            <div class="cx-bar"><div class="cx-fill cx-best" id="cx-best-bar"></div></div>
+                            <span class="cx-val mono" id="algo-best"></span>
+                        </div>
+                        <div class="cx-row">
+                            <span class="cx-label">Moyen</span>
+                            <div class="cx-bar"><div class="cx-fill cx-avg" id="cx-avg-bar"></div></div>
+                            <span class="cx-val mono" id="algo-avg"></span>
+                        </div>
+                        <div class="cx-row">
+                            <span class="cx-label">Pire</span>
+                            <div class="cx-bar"><div class="cx-fill cx-worst" id="cx-worst-bar"></div></div>
+                            <span class="cx-val mono" id="algo-worst"></span>
+                        </div>
+                        <div class="cx-row">
+                            <span class="cx-label">Espace</span>
+                            <div class="cx-bar"><div class="cx-fill cx-space" id="cx-space-bar"></div></div>
+                            <span class="cx-val mono" id="algo-space"></span>
+                        </div>
+                    </div>
+
+                    <div class="controls-row">
+                        <button class="btn btn-run" onclick="runCurrentSort()">▶ Lancer le tri</button>
+                        <button class="btn" onclick="generateArray()">Nouveau tableau</button>
+                    </div>
+
+                    <div class="stats-row" style="margin-top:14px">
+                        <div class="stat-pill">
+                            <span class="stat-label">Opérations</span>
+                            <span class="stat-val mono" id="sort-moves">0</span>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="stat-label">Vitesse</span>
+                            <div class="speed-ctrl">
+                                <button class="btn btn-icon" onclick="decreaseSpeed()">−</button>
+                                <span class="mono" id="speed-value-sort">1x</span>
+                                <button class="btn btn-icon" onclick="increaseSpeed()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bars-area">
+                    <div id="array-container"></div>
+                    <div class="bar-legend">
+                        <span class="legend-item"><span class="legend-dot ld-default"></span>Défaut</span>
+                        <span class="legend-item"><span class="legend-dot ld-active"></span>Échange</span>
+                        <span class="legend-item"><span class="legend-dot ld-compare"></span>Comparaison</span>
+                        <span class="legend-item"><span class="legend-dot ld-sorted"></span>Trié</span>
+                        <span class="legend-item"><span class="legend-dot ld-pivot"></span>Pivot</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABR — FULL WIDTH -->
+        <section class="card abr-card" id="section-abr">
+            <div class="card-top">
+                <span class="badge-num">04</span>
+                <div>
+                    <h2>ABR — Arbre Binaire de Recherche <span class="abr-subtitle">Parcours &amp; Suppression</span></h2>
+                    <p class="card-desc">Explorez les trois parcours classiques (préfixe, infixe, suffixe) et la suppression de nœuds. Construisez votre arbre, sélectionnez une opération et observez l'animation pas à pas.</p>
+                </div>
+            </div>
+
+            <div class="abr-layout">
+
+                <!-- left panel -->
+                <div class="abr-panel">
+
+                    <div class="abr-section-title">Construction de l'arbre</div>
+                    <div class="controls-row">
+                        <input class="bst-input" id="abr-value" type="number" placeholder="Valeur…" onkeydown="if(event.key==='Enter') abrInsert()">
+                        <button class="btn btn-primary" onclick="abrInsert()">Insérer</button>
+                        <button class="btn btn-danger" onclick="abrDelete()">Supprimer</button>
+                        <button class="btn" onclick="abrReset()">Effacer</button>
+                    </div>
+
+                    <div class="abr-section-title" style="margin-top:8px">Parcours</div>
+                    <div class="traversal-btns">
+                        <button class="trav-btn" data-trav="preorder"  onclick="abrTraverse('preorder')">
+                            <span class="trav-icon">⬛</span>
+                            <span class="trav-label">Préfixe</span>
+                            <span class="trav-sub mono">Racine → G → D</span>
+                        </button>
+                        <button class="trav-btn" data-trav="inorder"   onclick="abrTraverse('inorder')">
+                            <span class="trav-icon">▷</span>
+                            <span class="trav-label">Infixe</span>
+                            <span class="trav-sub mono">G → Racine → D</span>
+                        </button>
+                        <button class="trav-btn" data-trav="postorder" onclick="abrTraverse('postorder')">
+                            <span class="trav-icon">◁</span>
+                            <span class="trav-label">Suffixe</span>
+                            <span class="trav-sub mono">G → D → Racine</span>
+                        </button>
+                    </div>
+
+                    <div class="abr-section-title" style="margin-top:16px">Résultat du parcours</div>
+                    <div class="traversal-result" id="abr-result">
+                        <span class="result-placeholder">Insérez des valeurs puis lancez un parcours…</span>
+                    </div>
+
+                    <div class="stats-row" style="margin-top:16px">
+                        <div class="stat-pill">
+                            <span class="stat-label">Nœuds</span>
+                            <span class="stat-val mono" id="abr-count">0</span>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="stat-label">Hauteur</span>
+                            <span class="stat-val mono" id="abr-height">0</span>
+                        </div>
+                        <div class="stat-pill" id="abr-status-pill" style="display:none">
+                            <span class="stat-label">Action</span>
+                            <span class="stat-val mono" id="abr-status">—</span>
+                        </div>
+                    </div>
+
+                    <div class="abr-complexity">
+                        <div class="abr-cx-row"><span class="abr-cx-label">Insertion</span><span class="mono abr-cx-val">O(log n)</span></div>
+                        <div class="abr-cx-row"><span class="abr-cx-label">Suppression</span><span class="mono abr-cx-val">O(log n)</span></div>
+                        <div class="abr-cx-row"><span class="abr-cx-label">Parcours</span><span class="mono abr-cx-val">O(n)</span></div>
+                        <div class="abr-cx-row"><span class="abr-cx-label">Espace</span><span class="mono abr-cx-val">O(n)</span></div>
+                    </div>
+                </div>
+
+                <!-- right: tree canvas -->
+                <div class="abr-canvas-wrap">
+                    <div id="abr-container"></div>
+                    <div class="abr-legend">
+                        <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>Normal</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>En cours</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Visité</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>Suppression</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span>Nouveau</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER AUTEUR -->
+    <footer class="author-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-eyebrow">ALGO VIZ</span>
+                <span class="footer-tagline">Visualiseur d'algorithmes interactif</span>
+            </div>
+            <div class="footer-author">
+                <span class="footer-label">Réalisé par</span>
+                <span class="footer-name">OUMESSAOUD Hajar</span>
+                <span class="footer-promo">DLA 1</span>
+            </div>
+            <div class="footer-copy">© 2025 — Tous droits réservés</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
